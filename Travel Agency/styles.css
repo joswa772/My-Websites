@@ -1,0 +1,748 @@
+/* Reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    padding-top: 0; /* Remove padding to allow navbar to overlay the hero section */
+}
+
+.carousel-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%; /* Ensure it fills the hero section */
+    display: flex;
+    align-items: center; /* Center content vertically */
+    justify-content: center; /* Center content horizontally */
+    margin: 0; /* Remove any default margin */
+    padding: 0; /* Remove any default padding */
+    max-width: 1300px;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+.container {
+    max-width: 1300px;
+    margin: 0px auto;
+    padding: 0 0px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;   
+}
+.destination-conatiner {
+    max-width: 1300px;
+    margin: 0px auto;
+    padding: 0 0px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;   
+}
+
+
+/* Navbar Styles */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background: #ffffff; /* Fully transparent background */
+    padding: 0.8rem 1rem;
+    transition: background-color 0.3s ease;
+}
+
+.navbar.scrolled {
+    background: #ffffff; /* Darker background on scroll */
+}
+
+
+.number{
+    color:orange;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 1.2rem;
+}
+.logo img {  
+    height: 50px; /* Adjust the height to fit the navbar */
+    width: auto; /* Maintain the aspect ratio */
+    display: block; /* Ensure proper alignment */
+    object-fit: contain; /* Ensure the image fits within the container */   
+    transition: transform 0.3s ease;
+    transform: scale(2.3);
+    margin: 1px auto;
+}
+.logo img:hover {
+    transform: scale(2.4); /* Zoom the image by 20% */
+}
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 3rem;
+    color: rgb(0, 0, 0);
+    margin: 0px 0px; /* Remove default margin */
+    padding: 0; /* Remove default padding */
+    align-items: center; /* Ensure nav links are vertically centered */
+  
+}
+
+ .nav-links li a {
+    font-size: 1.125rem; /* Slightly increased font size for links */
+    font-weight: 400; /* Adjusted font weight for better readability */
+    text-decoration: none;
+    color: black;
+    transition: color 0.3s ease;
+}
+
+.nav-links li a:hover {
+    text-decoration: underline;
+    color: #000000; /* Highlight color on hover */
+    transition: text-decoration 0.3s ease; /* Smooth transition for the underline */
+}
+.nav-links li {
+    position: relative; /* Required for positioning the popup */
+}
+
+.nav-links li a::after {
+    content: attr(data-popup); /* Use the `data-popup` attribute for the popup text */
+    position: absolute;
+    bottom: -40px; /* Position the popup below the link */
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: rgba(0, 0, 0, 0.8); /* Dark background for the popup */
+    color: white; /* Text color */
+    padding: 5px 10px; /* Padding for the popup */
+    border-radius: 5px; /* Rounded corners */
+    font-size: 0.875rem; /* Smaller font size */
+    white-space: nowrap; /* Prevent text wrapping */
+    opacity: 0; /* Initially hidden */
+    pointer-events: none; /* Prevent interaction */
+    transition: opacity 0.3s ease, transform 0.3s ease; /* Smooth transition */
+}
+
+.nav-links li a:hover::after {
+    opacity: 1; /* Show the popup on hover */
+    transform: translateX(-50%) translateY(-5px); /* Slight upward movement */
+}
+
+/* Hero Section */
+.hero-section {
+    height: 100vh; /* Full viewport height */
+    width: 100vw; /* Full viewport width */
+    position: relative; /* Position relative for absolute children */
+    overflow: hidden; /* Hide overflow to prevent scrollbars */
+    display: flex;
+}
+
+.carousel-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 120%;
+    height: 100%; /* Ensure it fills the hero section */
+    background-size: cover; /* Ensure the background fully covers the section */
+    background-position: center center; /* Center the background image */
+    background-repeat: no-repeat; /* Prevent background repetition */
+    z-index: 0;
+    transition: background-image 1s ease; /* Smooth transition for images */
+}
+
+.carousel-slide video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 1; /* Ensure video is visible */
+    transition: opacity 0.5s ease; /* Smooth fade effect */
+    z-index: 1;
+}
+
+.carousel-slide img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0; /* Initially hidden */
+    transition: opacity 0.5s ease; /* Smooth fade effect */
+}
+
+.carousel-slide img.active {
+    opacity: 1; /* Show the active image */
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    background: rgb(0 0 0 / 21%);
+}
+
+.carousel-button {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0 0 0 / 9%);
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    transition: background-color 0.3s;
+    z-index: 10;
+}
+
+.carousel-button:hover {
+    background: rgba(0 0 0 / 18%);
+}
+
+.carousel-button.prev {
+    left: 40px; /* Position the left arrow */
+}
+
+.carousel-button.next {
+    right: -12%; /* Move the right arrow closer to the right end */
+}
+
+.hero-content {
+    position: absolute;
+    top: 55%;
+    left: 55%;
+    transform: translate(-45%, -50%);
+    text-align: center;
+    color: white;
+    width: 90%;
+    max-width: 800px;
+}
+.hero-content h3 {
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin-bottom: 4rem;
+    background-color: #cd3131;
+    border-radius: 5px;
+    color: white;
+    width: auto;
+    text-align: center;
+    position: relative; /* Changed to relative for proper alignment */
+    display: inline-block; /* Ensure proper centering */
+    padding: 0px 8px; /* Add padding for better appearance */
+    margin: 0 auto; /* Center horizontally */
+    left: -27%;
+    top: -5%;
+
+}
+.hero-content .h3{
+    font-weight: 600;
+    justify-content: center;
+}
+
+
+.hero-content h1 {
+    font-size: 4rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    align-items: center;
+    line-height: 4.5rem;
+    color:#ffe500;
+   
+}
+
+
+.hero-content p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+}
+
+.cta-button {
+    background: white;
+    color: #2563eb;
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 9999px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.cta-button:hover {
+    background: #f8fafc;
+}
+
+.search-box {
+    background: rgba(255 255 255 / 14%);
+    padding: 12px;
+    display: flex;
+    gap: 10px;
+    border-radius: 12px;
+    align-items: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.search-box:hover {
+    transform: scale(1.03);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.search-box input {
+    padding: 8px 15px;
+    border: 1px solid transparent;
+    border-radius: 20px;
+    font-size: 1rem;
+    font-family: "Lora", serif;
+    width: 100%;
+    color: black; /* Set input text color to black */
+    background-color: rgba(255 255 255 / 25%);
+    outline: none;
+    transition: border-color 0.3s ease, background-color 0.3s ease;
+    font-weight: bold;
+}
+
+.search-box input::placeholder {
+    color: #000000;
+}
+
+.search-box input:hover,
+.search-box input:focus {
+    border-color: #000000;
+    background-color: rgba(255, 255, 255, 0.714);
+}
+
+.search-box button {
+    padding: 8px 20px;
+    border: none;
+    border-radius: 20px;
+    background-color: #000000;
+    color: #fff;
+    font-size: 1rem;
+    font-family: "Playfair Display", serif;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.search-box button:hover {
+    background-color: #3abe4a;
+    transform: scale(1.05);
+}
+
+/* About Section */
+.about-section {
+    padding: 5rem 0;
+    background: white;
+}
+
+.about-content {
+    display: flex;
+    gap: 3rem;
+    align-items: center;
+}
+
+.about-text {
+    flex: 1;
+}
+
+.about-text h2 {
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin-bottom: 1.5rem;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.feature {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.feature svg {
+    color: #2563eb;
+}
+
+.about-image {
+    flex: 1;
+}
+
+.about-image img {
+    width: 100%;
+    border-radius: 0.5rem;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+/* Destinations Section */
+.destinations-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Center content horizontally */
+    justify-content: flex-start; /* Align content to the top */
+    height: 100vh; /* Full viewport height */
+    padding: 2rem 0; /* Add padding for spacing */
+    background: #f8fafc;
+}
+
+.destinations-section h2 {
+    font-size: 2.5rem;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 2rem; /* Spacing below the heading */
+}
+
+.destinations-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 columns */
+    grid-template-rows: repeat(2, auto); /* 2 rows */
+    gap: 2rem; /* Spacing between cards */
+    width: 100%; /* Full width */
+    max-width: 1200px; /* Limit grid width */
+    margin: 0 auto; /* Center the grid horizontally */
+}
+
+.destination-card {
+    position: relative; /* Ensure proper positioning for the content */
+    background: white;
+    border-radius: 0.75rem;
+    overflow: hidden;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.destination-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    transition: transform 0.3s ease; /* Smooth zoom effect */
+}
+
+.destination-card:hover img {
+    transform: scale(1.1); /* Slight zoom on hover */
+}
+
+.destination-card p {
+    color: #666; /* Default paragraph color */
+    transition: color 0.3s ease; /* Smooth transition for hover effect */
+}
+
+.destination-card:hover p {
+    color: white; /* Change paragraph color to white on hover */
+}
+
+.card-content {
+    position: absolute; /* Position content over the image */
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.7); /* Semi-transparent background */
+    color: white;
+    padding: 1rem;
+    transform: translateY(100%); /* Initially hidden below the card */
+    transition: transform 0.3s ease; /* Smooth slide-in effect */
+}
+
+.destination-card:hover .card-content {
+    transform: translateY(0); /* Slide content into view on hover */
+}
+
+.card-content h3 {
+    font-size: 1.25rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+.card-content p {
+    color: #666;
+    margin-bottom: 1rem;
+}
+
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.price {
+    color: #2563eb;
+    font-weight: bold;
+}
+
+.book-button {
+    background: #2563eb;
+    color: white;
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 9999px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.book-button:hover {
+    background: #1d4ed8;
+}
+
+/* Group Tours Section */
+
+
+.group-tours-section {
+    padding: 5rem 0;
+    background: #f8fafc;
+    text-align: center;
+}
+
+.group-tours-container {
+        max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+.group-tours-heading {
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin-bottom: 2rem;
+}
+
+.group-tours-description {
+    font-size: 1.2rem;
+    margin-bottom: 3rem;
+    color: #555;
+}
+
+.group-tours-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Adjusted min width for better responsiveness */
+    gap: 1.5rem; /* Reduced gap for tighter spacing */
+    justify-content: center; /* Center the grid items */
+    align-items: stretch; /* Ensure all cards have equal height */
+}
+
+.group-tours-card {
+width: 90%; /* Reduce the width of the cards */
+    max-width: 350px; /* Set a maximum width for the cards */
+    background: white;
+    border-radius: 0.75rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    text-align: left;
+    padding: 1rem; /* Reduce padding */
+    margin: 0 auto; /* Center the cards */
+transition: transform 0.3s ease, box-shadow 0.3s ease; /* Add hover effects */
+}
+
+.group-tours-card:hover {
+    transform: scale(1.03); /* Slight zoom on hover */
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15); /* Enhanced shadow on hover */
+}
+
+.group-tours-card-image {
+    width: 100%;
+    height: 120px; /* Reduce the height of the images */
+    object-fit: cover; /* Maintain aspect ratio and cover the container */
+    border-radius: 0.5rem;
+    margin-bottom: 0.5rem; /* Reduce spacing below the image */
+}
+
+.group-tours-card-title {
+    font-size: 1.2rem; /* Reduce font size */
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+.group-tours-card-description {
+    font-size: 0.9rem; /* Reduce font size */
+    margin-bottom: 0.75rem; /* Reduce spacing below the description */
+    color: #666;
+flex-grow: 1; /* Ensure the description takes up available space */
+}
+
+.group-tours-cta-button {
+    display: inline-block;
+    background: #2563eb;
+    color: white;
+    padding: 0.5rem 1rem; /* Reduce button padding */
+    font-size: 0.9rem; /* Reduce font size */
+    border: none;
+    border-radius: 9999px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease; /* Smooth transitions */
+align-self: flex-start; /* Align button to the start */
+}
+
+.group-tours-cta-button:hover {
+    background: #1d4ed8;
+transform: scale(1.05); /* Slight zoom on hover */
+}
+
+/* Visa Section */
+.visa-section {
+    padding: 5rem 0;
+    background: #f8fafc;
+    text-align: center;
+}
+
+.visa-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+.visa-heading {
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin-bottom: 2rem;
+}
+
+.visa-description {
+    font-size: 1.2rem;
+    margin-bottom: 3rem;
+    color: #555;
+}
+
+.visa-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.visa-card {
+    background: white;
+    border-radius: 0.75rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    padding: 1.5rem;
+    text-align: left;
+}
+
+.visa-card-title {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+.visa-card-type {
+    font-size: 1rem;
+    margin-bottom: 1rem;
+    color: #666;
+}
+
+.visa-card-price {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #2563eb;
+}
+
+/* Contact Section */
+.contact-section {
+    padding: 5rem 0;
+    background: white;
+}
+
+.contact-section h2 {
+    font-size: 2.5rem;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.contact-content {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3rem;
+}
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.info-item svg {
+    color: #2563eb;
+}
+
+.info-item h3 {
+    font-weight: 600;
+}
+
+.info-item p {
+    color: #666;
+}
+
+.social-links {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.social-link {
+    color: #666;
+    transition: color 0.3s;
+}
+
+.social-link:hover {
+    color: #2563eb;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.contact-form input,
+.contact-form textarea {
+    padding: 0.75rem 1rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.5rem;
+    width: 100%;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.contact-form button {
+    background: #2563eb;
+    color: white;
+    padding: 0.75rem;
+    border: none;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.contact-form button:hover {
+    background: #1d4ed8;
+}
+
+/* Footer */
+footer {
+    background: #111827;
+    color: white;
+    padding: 2rem 0;
+    text-align: center;
+}
+

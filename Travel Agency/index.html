@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auro Holidays.com</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo"> <img src="assests/trans auro logo.png" alt="Auro Holidays Logo"> <!-- Adjust height as needed --></div>
+            <ul class="nav-links">
+                <li><a href="#home" data-popup="Home">Home</a></li>
+                <li><a href="#about" data-popup="Learn About Us">About</a></li>
+                <li><a href="#destinations" data-popup="View Our Packages">Packages</a></li>
+                <li><a href="group-tours.html" data-popup="Explore Group Tours">Group Tours</a></li>
+                <li><a href="visa.html" data-popup="Visa Assistance">Visa</a></li> <!-- Updated link -->
+                <li><a href="#contact" data-popup="Our Services">Services</a></li>
+                <li><a href="#contact" data-popup="Our Services">Contact Us</a></li>
+            </ul>
+            <div class="number">+91 9876543210  <i data-lucide="phone-call"></i></div>
+        </div>  
+    </nav>
+    <div class="relative min-h-screen" id="home">
+        <!-- Hero Section with Image Carousel -->
+        <div class="hero-section" id="home">
+            <div class="carousel-container">
+                <div class="carousel-slide">
+                    <div class="overlay"></div>
+                    <video src="assests/1409899-uhd_3840_2160_25fps.mp4" autoplay muted loop></video>
+                    <img src="assests/pexels-pritam-sengupta-685216574-17928233.jpg" alt="Slide 2">
+                    <img src="assests/pexels-nandhukumar-14844302.jpg" alt="Slide 3">
+                    <img src="assests/pexels-josy-2002327-3623285.jpg" alt="Slide 4">
+                    <img src="assests/pexels-prakaachu-12157092.jpg" alt="Slide 5">
+                    <img src="assests/pexels-gsn-travel-28448929.jpg" alt="Slide 6">
+                                    </div>
+                <button class="carousel-button prev">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                </button>
+                <button class="carousel-button next">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+                <div class="hero-content">
+                    <h3>Auro Holidays <i data-lucide="tickets-plane"></i></h3>
+                    <h1 id="hero-heading" style="font-family: sans-serif;">Your Next Adventure Begins Here.</h1>
+                    <p>Discover amazing destinations to fulfill your weekends and outings with our packages and offers <i data-lucide="hand-coins"></i></p>
+                                    </div>
+            </div>
+        </div>
+
+        <!-- About Section -->
+        <section class="about-section" id="about">
+            <div class="container">
+                <div class="about-content">
+                    <div class="about-text">
+                        <h2>About Auro Holidays <i data-lucide="tickets-plane"></i></h2>
+                        <p>With over 15 years of experience in crafting unforgettable journeys, 
+                           we specialize in creating tailor-made travel experiences that cater 
+                           to your unique preferences and desires.</p>
+                        <div class="features">
+                            <div class="feature">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+                                <span>500+ Destinations</span>
+                            </div>
+                            <div class="feature">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                                <span>Expert Guides</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="about-image">
+                        <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&q=80&w=1970" alt="Travel Experience">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Destinations Section -->
+        <section class="destinations-section" id="destinations">
+            <div class="destination-container">
+                <h2>Popular Destinations</h2>
+                <div class="destinations-grid">
+                    <div class="destination-card">
+                        <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&q=80&w=1965" alt="Maldives">
+                        <div class="card-content">
+                            <h3>Maldives</h3>
+                            <p>Crystal clear waters and luxury resorts</p>
+                            <div class="card-footer">
+                                <span class="price">Rs.1999/-</span>
+                                <button class="book-button">Book Now</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="destination-card">
+                        <img src="https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?auto=format&fit=crop&q=80&w=2013" alt="Swiss Alps">
+                        <div class="card-content">
+                            <h3>Swiss Alps</h3>
+                            <p>Majestic mountains and scenic beauty</p>
+                            <div class="card-footer">
+                                <span class="price">Rs.2499/-</span>
+                                <button class="book-button">Book Now</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="destination-card">
+                        <img src="https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?auto=format&fit=crop&q=80&w=2012" alt="Santorini">
+                        <div class="card-content">
+                            <h3>Santorini</h3>
+                            <p>Beautiful sunsets and white architecture</p>
+                            <div class="card-footer">
+                                <span class="price">Rs.1799/-</span>
+                                <button class="book-button">Book Now</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="destination-card">
+                        <img src="https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?auto=format&fit=crop&q=80&w=2012" alt="Santorini">
+                        <div class="card-content">
+                            <h3>Santorini</h3>
+                            <p>Beautiful sunsets and white architecture</p>
+                            <div class="card-footer">
+                                <span class="price">Rs.1799/-</span>
+                                <button class="book-button">Book Now</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="destination-card">
+                        <img src="https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?auto=format&fit=crop&q=80&w=2012" alt="Santorini">
+                        <div class="card-content">
+                            <h3>Bali</h3> 
+                            <p>Beautiful sunsets and white architecture</p>
+                            <div class="card-footer">
+                                <span class="price">Rs.1799/-</span>
+                                <button class="book-button">Book Now</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Group Tours Section -->
+        <!-- <section class="group-tours-section">
+            <div class="group-tours-container">
+                <h1 class="group-tours-heading">Explore Our Group Tours</h1>
+                <p class="group-tours-description">Join our exciting group tours and explore amazing destinations with like-minded travelers.</p>
+                <div class="group-tours-grid">
+                    <div class="group-tours-card">
+                        <img src="https://images.unsplash.com/photo-1506748686214-e9df14d4d9d0?auto=format&fit=crop&q=80&w=800" alt="European Adventure" class="group-tours-card-image">
+                        <h3 class="group-tours-card-title">European Adventure</h3>
+                        <p class="group-tours-card-description">Experience the best of Europe with our guided group tours.</p>
+                        <button class="group-tours-cta-button">Learn More</button>
+                    </div>
+                    <div class="group-tours-card">
+                        <img src="https://images.unsplash.com/photo-1519821172141-b5d8d9c19b42?auto=format&fit=crop&q=80&w=800" alt="Asian Wonders" class="group-tours-card-image">
+                        <h3 class="group-tours-card-title">Asian Wonders</h3>
+                        <p class="group-tours-card-description">Discover the beauty of Asia with our exclusive group tours.</p>
+                        <button class="group-tours-cta-button">Learn More</button>
+                    </div>
+                    <div class="group-tours-card">
+                        <img src="https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?auto=format&fit=crop&q=80&w=800" alt="African Safari" class="group-tours-card-image">
+                        <h3 class="group-tours-card-title">African Safari</h3>
+                        <p class="group-tours-card-description">Embark on an unforgettable safari adventure in Africa.</p>
+                        <button class="group-tours-cta-button">Learn More</button>
+                    </div>
+                </div>
+            </div>
+        </section> -->
+
+        <!-- Contact Section -->
+        <section class="contact-section" id="contact">
+            <div class="container">
+                <h2>Contact Us</h2>
+                <div class="contact-content">
+                    <div class="contact-info">
+                        <div class="info-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                            <div>
+                                <h3>Phone</h3>
+                                <p>+91 9876543210</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                            <div>
+                                <h3>Email</h3>
+                                <p>info@AuroHolidays.com</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                            <div>
+                                <h3>Working Hours</h3>
+                                <p>Mon - Fri: 9:00 AM - 6:00 PM</p>
+                            </div>
+                        </div>
+                        <div class="social-links">
+                            <a href="#" class="social-link">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                            </a>
+                            <a href="#" class="social-link">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg>
+                            </a>
+                            <a href="#" class="social-link">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                    <form class="contact-form">
+                        <input type="text" placeholder="Your Name" required>
+                        <input type="email" placeholder="Your Email" required>
+                        <textarea placeholder="Your Message" rows="4" required></textarea>
+                        <button type="submit">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="container">
+                <p>© 2025 Auro Holidays. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+    <script>
+        lucide.createIcons(); // Initialize Lucide icons
+    </script>
+</body>
+</html>
